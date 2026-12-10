@@ -5,11 +5,13 @@ using rabota_v_klass;
 namespace TestProject1
 {
     [TestFixture]
-    internal class Tests
+    public class Tests
     {
+        private TodoItem todo;
         [SetUp]
         public void Setup()
         {
+            todo = new TodoItem(1, "Учебна задача", "", DateTime.Today);
         }
 
         [Test]
@@ -36,13 +38,13 @@ namespace TestProject1
             DateTime dueDate = DateTime.Today.AddDays(dayFromToday);
             string json = JsonSerializer.Serialize(new
             {
-
                 Id = 1,
-                Tittle = "Учебна задача",
-                Description="Подготовка за контролно",
-                DueDate = dueDate,
-                IsCompleted=savedStatus,
-            });
+            Title = "Учебна задача",
+            Description = "Подготовка за контролно",
+            DueDate = dueDate,
+            IsCompleted = savedStatus
+
+        });
 
 
 

@@ -1,12 +1,4 @@
-﻿using Microsoft.VisualBasic;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography.X509Certificates;
-using System.Text;
-using System.Text.Json.Serialization;
-using System.Threading.Tasks;
-using System.Xml.Linq;
+﻿using System.Text.Json.Serialization;
 
 namespace rabota_v_klass
 {
@@ -63,7 +55,7 @@ namespace rabota_v_klass
         }
         public string Description { get; set; }
         public DateTime DueDate { get; set; }
-       
+
         public bool IsCompleted
         {
             get
@@ -77,21 +69,23 @@ namespace rabota_v_klass
         }
         [JsonConstructor]
 
-        public TodoItem(int id,string tittle,string description,DateTime dueDate,bool isCompleted)
+        public TodoItem(int id, string tittle, string description, DateTime dueDate, bool isCompleted)
 
         {
-            if (id <=0 )
-                throw new ArgumentException(nameof(id),"Id трябва да е положително число");
+            if (id <= 0)
+                throw new ArgumentException(nameof(id), "Id трябва да е положително число");
             Id = id;
             Title = title;
             Description = description;
             DueDate = dueDate;
             IsCompleted = false;
         }
+
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
                 throw new ArgumentOutOfRangeException(nameof(id), "Id трябва да е положително число");
+
             if (dueDate.Date < DateTime.Today)
                 throw new ArgumentException("Крайната дата не трябва да е в миналото");
             Id = id;
@@ -123,4 +117,4 @@ namespace rabota_v_klass
 
 
     }
-    }
+}
